@@ -1,55 +1,40 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections
+Removed sections: None
+Templates requiring updates: N/A
+Follow-up TODOs: None
+-->
+# AI-Spec Driven Book with Embedded RAG Chatbot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Specification-First Development
+Every feature and component must begin with a clear, detailed specification using Spec-Kit Plus. All implementations strictly follow specifications; deviations require specification updates first. Documentation precedes implementation to ensure clarity and alignment.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Accuracy and Zero Hallucination
+All system outputs must be factually accurate and grounded in verified sources. The RAG chatbot MUST NOT generate responses outside of retrieved context. Strict adherence to source material is non-negotiable for maintaining trust and reliability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Developer-Focused Clarity
+All documentation, code, and interfaces must prioritize clear, understandable communication for intermediate to advanced developers. Complex concepts should be explained with practical examples and avoid unnecessary jargon or ambiguity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Reproducible and Modular System Design
+All processes, especially vector ingestion and retrieval operations, must be reproducible and deterministic. Components should maintain clear separation of concerns between ingestion, retrieval, and generation layers to enable independent testing and modification.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Comprehensive Documentation and API Standards
+All APIs and environment variables must be thoroughly documented with clear contracts. Every system component requires comprehensive documentation covering inputs, outputs, error conditions, and usage examples. Configuration parameters and deployment procedures must be explicitly defined.
 
-### [PRINCIPLE_6_NAME]
+### VI. Test-First Approach (NON-NEGOTIABLE)
+All features must have tests written before implementation begins. The Red-Green-Refactor cycle is strictly enforced: tests written → user approved → tests fail → then implement. All functionality must be covered by appropriate tests before merging.
 
+## Technical Requirements
+All system components must follow clean repository structure with clear documentation. The book must be built using Docusaurus with Markdown, deployed to GitHub Pages, and maintain high performance standards. The RAG chatbot stack utilizes OpenAI Agents/ChatKit, FastAPI, Neon Serverless Postgres, and Qdrant Cloud with strict adherence to context limitations.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+All changes must follow specification-driven development practices. Code reviews must verify compliance with constitutional principles, particularly regarding accuracy requirements and documentation completeness. Every pull request must include evidence of specification adherence and test coverage.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all other development practices and guidelines. Amendments require formal documentation, team approval, and migration planning. All team members are responsible for ensuring compliance with these principles. The constitution must be referenced during code reviews and architectural decisions.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Version: 1.0.0 | Ratified: 2025-12-18 | Last Amended: 2025-12-18

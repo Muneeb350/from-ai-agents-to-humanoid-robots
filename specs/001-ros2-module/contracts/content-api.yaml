@@ -1,0 +1,126 @@
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Course Content API
+  description: API for accessing course content and metadata
+  version: 1.0.0
+
+paths:
+  /api/modules:
+    get:
+      summary: List all available modules
+      responses:
+        '200':
+          description: List of available modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Module'
+
+  /api/modules/{moduleId}:
+    get:
+      summary: Get module details
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Module details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+
+  /api/modules/{moduleId}/chapters:
+    get:
+      summary: Get all chapters in a module
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of chapters in the module
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Chapter'
+
+  /api/modules/{moduleId}/chapters/{chapterId}:
+    get:
+      summary: Get specific chapter content
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chapter content and metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+
+components:
+  schemas:
+    Module:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the module
+        title:
+          type: string
+          description: Title of the module
+        description:
+          type: string
+          description: Brief description of the module
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Chapter'
+      required:
+        - id
+        - title
+        - description
+
+    Chapter:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+        title:
+          type: string
+          description: Title of the chapter
+        priority:
+          type: string
+          description: Priority level (P1, P2, P3)
+        content:
+          type: string
+          description: Chapter content in Markdown format
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: List of prerequisite chapter IDs
+      required:
+        - id
+        - title
+        - content
+        - priority

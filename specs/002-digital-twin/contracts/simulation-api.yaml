@@ -1,0 +1,115 @@
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Simulation API
+  description: API for accessing simulation examples and resources for Digital Twin modules
+  version: 1.0.0
+
+paths:
+  /api/simulations:
+    get:
+      summary: List available simulation examples
+      responses:
+        '200':
+          description: List of available simulation examples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SimulationExample'
+
+  /api/simulations/{simulationId}:
+    get:
+      summary: Get specific simulation example details
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Simulation example details and resources
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationExample'
+
+  /api/simulations/{simulationId}/download:
+    get:
+      summary: Download simulation files
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Simulation files for download
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+
+components:
+  schemas:
+    SimulationExample:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the simulation example
+        title:
+          type: string
+          description: Title of the simulation example
+        description:
+          type: string
+          description: Brief description of the simulation
+        tools:
+          type: array
+          items:
+            type: string
+            enum: [gazebo, unity]
+          description: Simulation tools used in this example
+        complexity:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Complexity level for students
+        learningOutcomes:
+          type: array
+          items:
+            type: string
+          description: Learning outcomes from this simulation
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/SimulationFile'
+      required:
+        - id
+        - title
+        - description
+        - tools
+        - complexity
+
+    SimulationFile:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the simulation file
+        type:
+          type: string
+          description: Type of the file (world, model, scene, etc.)
+        size:
+          type: integer
+          description: Size of the file in bytes
+        url:
+          type: string
+          description: Download URL for the file
+      required:
+        - name
+        - type
+        - size
+        - url

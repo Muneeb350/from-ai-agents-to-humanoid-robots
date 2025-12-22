@@ -1,0 +1,236 @@
+# API Contract: Documentation System for Module 4
+# This contract defines the structure and requirements for the Module 4 documentation
+
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Course - Module 4 Documentation API
+  description: API contract for Module 4: Vision-Language-Action (VLA) documentation
+  version: 1.0.0
+
+paths:
+  /docs/vla/chapter-1-voice-processing:
+    get:
+      summary: Retrieve Chapter 1 content on Voice Processing
+      description: Returns the complete content for Chapter 1 covering OpenAI Whisper and voice command processing
+      responses:
+        '200':
+          description: Chapter 1 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 1: Voice Command Processing with OpenAI Whisper
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Understand Whisper architecture and speech recognition capabilities
+                - Implement real-time voice command recognition pipeline
+                - Process natural language voice commands for robot control
+                - Handle various accents, background noise, and speech variations
+                - Integrate voice processing with robot action systems
+                [Full chapter content would be here]
+
+  /docs/vla/chapter-2-cognitive-planning:
+    get:
+      summary: Retrieve Chapter 2 content on Cognitive Planning
+      description: Returns the complete content for Chapter 2 covering natural language to ROS 2 action translation
+      responses:
+        '200':
+          description: Chapter 2 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 2: Cognitive Planning: Translating Natural Language to ROS 2 Actions
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Understand LLM integration with robotics systems
+                - Implement natural language understanding for robot commands
+                - Translate high-level instructions to specific ROS 2 action sequences
+                - Handle ambiguous or complex instructions with clarification
+                - Validate action sequences before execution
+                [Full chapter content would be here]
+
+  /docs/vla/chapter-3-capstone:
+    get:
+      summary: Retrieve Chapter 3 content on Capstone Project
+      description: Returns the complete content for Chapter 3 covering autonomous humanoid multi-step task execution
+      responses:
+        '200':
+          description: Chapter 3 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 3: Capstone Project: Autonomous Humanoid Performing Multi-Step Tasks
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Integrate voice processing, cognitive planning, and action execution
+                - Execute complex multi-step tasks based on natural language commands
+                - Handle task failures and recovery scenarios
+                - Demonstrate complete VLA pipeline from voice to action
+                - Evaluate system performance and limitations
+                [Full chapter content would be here]
+
+components:
+  schemas:
+    ChapterContent:
+      type: object
+      required:
+        - id
+        - title
+        - content
+        - learning_outcomes
+        - hands_on_exercises
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+          example: "chapter-1-voice-processing"
+        title:
+          type: string
+          description: Title of the chapter
+          example: "Voice Command Processing with OpenAI Whisper"
+        content:
+          type: string
+          description: Complete chapter content in Markdown format
+        learning_outcomes:
+          type: array
+          items:
+            type: string
+          description: List of learning outcomes for the chapter
+          example: ["Understand Whisper architecture", "Implement voice command processing"]
+        hands_on_exercises:
+          type: array
+          items:
+            $ref: '#/components/schemas/HandsOnExercise'
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: List of prerequisite knowledge required
+        estimated_duration:
+          type: integer
+          description: Estimated time to complete the chapter in minutes
+
+    HandsOnExercise:
+      type: object
+      required:
+        - objective
+        - steps
+        - expected_outcome
+      properties:
+        objective:
+          type: string
+          description: The goal of the exercise
+        steps:
+          type: array
+          items:
+            type: string
+          description: Step-by-step instructions
+        expected_outcome:
+          type: string
+          description: What the learner should achieve
+        required_tools:
+          type: array
+          items:
+            type: string
+          description: Tools or software required for the exercise
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level of the exercise
+
+    VoiceCommandProcessing:
+      type: object
+      required:
+        - model_type
+        - processing_pipeline
+        - integration_points
+      properties:
+        model_type:
+          type: string
+          enum: [tiny, base, small, medium, large]
+          description: Whisper model size for processing
+        processing_pipeline:
+          type: string
+          description: Audio processing pipeline configuration
+        integration_points:
+          type: array
+          items:
+            type: string
+          description: Points where voice processing integrates with robot systems
+        accuracy_requirements:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Minimum required accuracy for voice commands
+
+    CognitivePlanning:
+      type: object
+      required:
+        - llm_model
+        - action_mapping
+        - validation_rules
+      properties:
+        llm_model:
+          type: string
+          description: LLM model used for cognitive planning
+        action_mapping:
+          type: object
+          description: Mapping from natural language to ROS 2 actions
+        validation_rules:
+          type: array
+          items:
+            type: string
+          description: Rules for validating generated action sequences
+        safety_checks:
+          type: array
+          items:
+            type: string
+          description: Safety validation procedures
+
+    CapstoneProject:
+      type: object
+      required:
+        - project_scope
+        - integration_requirements
+        - evaluation_criteria
+      properties:
+        project_scope:
+          type: string
+          description: Scope of the capstone project
+        integration_requirements:
+          type: array
+          items:
+            type: string
+          description: Requirements for integrating all VLA components
+        evaluation_criteria:
+          type: array
+          items:
+            type: string
+          description: Criteria for evaluating project success
+        performance_metrics:
+          type: array
+          items:
+            type: string
+          description: Metrics for measuring system performance
+
+# Server definition for documentation
+servers:
+  - url: https://your-organization.github.io/physical-ai-humanoid-robotics-course
+    description: Production server for the course documentation
+
+# Tags for organizing endpoints
+tags:
+  - name: module4
+    description: Module 4: Vision-Language-Action (VLA)
+  - name: chapters
+    description: Individual chapter content
+  - name: vla-systems
+    description: Vision-Language-Action system components

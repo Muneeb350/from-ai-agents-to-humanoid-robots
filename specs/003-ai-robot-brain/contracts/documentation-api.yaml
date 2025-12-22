@@ -1,0 +1,159 @@
+# API Contract: Documentation System for Module 3
+# This contract defines the structure and requirements for the Module 3 documentation
+
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Course - Module 3 Documentation API
+  description: API contract for Module 3: The AI-Robot Brain (NVIDIA Isaac) documentation
+  version: 1.0.0
+
+paths:
+  /docs/ai-robot-brain/chapter-1-isaac-sim:
+    get:
+      summary: Retrieve Chapter 1 content on Isaac Sim
+      description: Returns the complete content for Chapter 1 covering NVIDIA Isaac Sim and synthetic data generation
+      responses:
+        '200':
+          description: Chapter 1 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 1: NVIDIA Isaac Sim and Synthetic Data Generation
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Understand NVIDIA Isaac Sim architecture and components
+                - Create realistic simulation environments for humanoid robots
+                - Generate synthetic datasets for robot training
+                - Implement domain randomization techniques
+                - Configure sensor simulation for perception training
+                [Full chapter content would be here]
+
+  /docs/ai-robot-brain/chapter-2-isaac-ros:
+    get:
+      summary: Retrieve Chapter 2 content on Isaac ROS
+      description: Returns the complete content for Chapter 2 covering Isaac ROS for hardware-accelerated perception and VSLAM
+      responses:
+        '200':
+          description: Chapter 2 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 2: Isaac ROS for Hardware-Accelerated Perception and VSLAM
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Understand Isaac ROS architecture and packages
+                - Implement hardware-accelerated perception pipelines
+                - Configure VSLAM for humanoid navigation
+                - Integrate perception with robot control systems
+                - Optimize perception performance using GPU acceleration
+                [Full chapter content would be here]
+
+  /docs/ai-robot-brain/chapter-3-nav2:
+    get:
+      summary: Retrieve Chapter 3 content on Nav2
+      description: Returns the complete content for Chapter 3 covering Nav2 for humanoid navigation and path planning
+      responses:
+        '200':
+          description: Chapter 3 content successfully retrieved
+          content:
+            text/markdown:
+              schema:
+                type: string
+                description: Complete chapter content in Markdown format
+              example: |
+                # Chapter 3: Nav2 for Humanoid Navigation and Path Planning
+                ## Learning Outcomes
+                By the end of this chapter, you will be able to:
+                - Understand Nav2 architecture and components for humanoid robots
+                - Configure Nav2 for bipedal locomotion characteristics
+                - Implement custom path planners for humanoid navigation
+                - Integrate navigation with perception and control systems
+                - Handle dynamic obstacle avoidance for humanoids
+                [Full chapter content would be here]
+
+components:
+  schemas:
+    ChapterContent:
+      type: object
+      required:
+        - id
+        - title
+        - content
+        - learning_outcomes
+        - hands_on_exercises
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+          example: "chapter-1-isaac-sim"
+        title:
+          type: string
+          description: Title of the chapter
+          example: "NVIDIA Isaac Sim and Synthetic Data Generation"
+        content:
+          type: string
+          description: Complete chapter content in Markdown format
+        learning_outcomes:
+          type: array
+          items:
+            type: string
+          description: List of learning outcomes for the chapter
+          example: ["Understand NVIDIA Isaac Sim architecture", "Create simulation environments"]
+        hands_on_exercises:
+          type: array
+          items:
+            $ref: '#/components/schemas/HandsOnExercise'
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: List of prerequisite knowledge required
+        estimated_duration:
+          type: integer
+          description: Estimated time to complete the chapter in minutes
+
+    HandsOnExercise:
+      type: object
+      required:
+        - objective
+        - steps
+        - expected_outcome
+      properties:
+        objective:
+          type: string
+          description: The goal of the exercise
+        steps:
+          type: array
+          items:
+            type: string
+          description: Step-by-step instructions
+        expected_outcome:
+          type: string
+          description: What the learner should achieve
+        required_tools:
+          type: array
+          items:
+            type: string
+          description: Tools or software required for the exercise
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level of the exercise
+
+# Server definition for documentation
+servers:
+  - url: https://your-organization.github.io/physical-ai-humanoid-robotics-course
+    description: Production server for the course documentation
+
+# Tags for organizing endpoints
+tags:
+  - name: module3
+    description: Module 3: The AI-Robot Brain (NVIDIA Isaac)
+  - name: chapters
+    description: Individual chapter content
